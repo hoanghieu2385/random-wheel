@@ -4,7 +4,7 @@
 
   const STORAGE_KEY = 'randomWheel.v1';
   const LEGACY_KEY = 'wheelQuestions';
-  const DEFAULT_QUESTIONS = ['Câu hỏi 1', 'Câu hỏi 2', 'Câu hỏi 3'];
+  const LEGACY_DEFAULT_QUESTIONS = ['Câu hỏi 1', 'Câu hỏi 2', 'Câu hỏi 3'];
   const DEFAULT_DURATION = '3000-5000';
   const DURATIONS = {
     '3000-5000': [3000, 5000],
@@ -238,13 +238,22 @@
       }
     }
     const storedQuestions = saved ? sanitizeStoredQuestions(saved.questions) : null;
-    state.questions = storedQuestions === null ? DEFAULT_QUESTIONS.slice() : storedQuestions;
+    // Bản cũ lưu sẵn 3 câu mẫu; bỏ để người dùng gõ ngay, vẫn giữ câu họ thêm sau đó.
+    const hasLegacyDefaults =
+      storedQuestions !== null &&
+      LEGACY_DEFAULT_QUESTIONS.every((question, i) => storedQuestions[i] === question);
+    state.questions =
+      storedQuestions === null
+        ? []
+        : hasLegacyDefaults
+          ? storedQuestions.slice(LEGACY_DEFAULT_QUESTIONS.length)
+          : storedQuestions;
     state.sound = saved && typeof saved.sound === 'boolean' ? saved.sound : true;
     state.duration =
       saved && Object.prototype.hasOwnProperty.call(DURATIONS, saved.duration)
         ? saved.duration
         : DEFAULT_DURATION;
-    if (migrated) saveData();
+    if (migrated || hasLegacyDefaults) saveData();
   }
 
   // ---------- Toast ----------
