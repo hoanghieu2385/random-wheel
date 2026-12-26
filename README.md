@@ -2,19 +2,21 @@
 
 Page: https://hoanghieu2385.github.io/random-wheel/
 
+Vòng quay random câu hỏi / tên, lưu danh sách trong `localStorage`, có âm thanh và chế độ chỉ hiển thị vòng quay. Trang tự chứa, không dùng CDN hay thư viện ngoài.
+
+```text
 random-wheel/
 ├── index.html                # File HTML chính
-├── assets/                   
+├── assets/
 │   ├── css/
-│   │   └── styles.css        # File CSS quản lý giao diện
+│   │   └── index.css         # Giao diện
 │   ├── js/
-│   │   ├── input.js          # Xử lý logic ô nhập câu hỏi
-│   │   ├── wheel.js          # Logic vòng quay
-│   └── sounds/
-│   │   ├── result.js          # Âm thanh kết quả
-│   │   ├── spin.js            # Âm thanh khi quay
+│   │   └── wheel.js          # Logic vòng quay + nhập/xáo trộn/lưu câu hỏi
+│   ├── sounds/
+│   │   ├── spin.mp3          # Âm thanh khi quay
+│   │   └── result.mp3        # Âm thanh khi có kết quả
 │   └── data/
-│       ├── random_money.txt  # Gợi ý câu hỏi: random tiền lì xì
-│       ├── truth_dare.txt    # Gợi ý câu hỏi: thật hay thách
-│       └── other.txt         # Các câu hỏi gợi ý khác
-└── README.md                 # Hướng dẫn dự án
+│       ├── random_money.txt  # Gợi ý: random tiền lì xì
+│       └── truth_dare.txt    # Gợi ý: thật hay thách
+└── README.md
+```
